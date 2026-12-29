@@ -5,16 +5,11 @@
     <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>{{ .Site.Title }}</title>
     <link rel="stylesheet" href="/css/style-new.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
-      rel="stylesheet"
-      />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap"
-        rel="stylesheet"
-        />
-        <script src="/js/search.js"></script>
-        <script src="/js/scroll.js"></script>
+    <!-- Self-hosted font subsets (latin + latin-ext) in static/fonts, see fonts.css.
+         Replaces the render-blocking Google Fonts requests from an external origin. -->
+    <link rel="stylesheet" href="/css/fonts.css" />
+        <script src="/js/search.js" defer></script>
+        <script src="/js/scroll.js" defer></script>
       </head>
       <body>
         <div class="sidebar">
@@ -55,6 +50,7 @@
           {{ $content := .Content }}
           {{ $content = replaceRE `<h([1-6]) id="([^"]+)"` (printf "<h$1 id=\"%s-$2\"" $slug) $content }}
           {{ $content = replaceRE `href="#([^"]+)"` (printf "href=\"#%s-$1\"" $slug) $content }}
+          {{ $content = replaceRE `<img ` `<img loading="lazy" decoding="async" ` $content }}
           {{ $content | safeHTML }}
           {{if gt .WordCount 0}}<i>WordCount:</i>{{ .WordCount }}{{end}}</div>
           {{ end }} {{ end }}
